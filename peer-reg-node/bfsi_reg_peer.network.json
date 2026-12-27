@@ -41,7 +41,21 @@
     },
     {
       "name": "website_lookup_regulatory_rule",
-      "toolbox": "website_lookup_regulatory_rule"
+      "toolbox": "website_lookup_regulatory_rule",
+      "function": {
+        "description": "Look up public banking regulatory rules (RBI data localization, KYC/AML/TBML, UCP 600, EDPMS/IDPMS/XOS, ISO 20022 CBPR+).",
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Keyword or standard name, e.g. 'rbi', 'kyc', 'ucp600', 'edpms', 'iso20022', or empty for all rules."
+            }
+          },
+          "required": []
+        }
+      }
     }
   ]
 }

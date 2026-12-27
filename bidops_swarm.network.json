@@ -130,31 +130,207 @@
     },
     {
       "name": "website_get_workbench_state",
-      "toolbox": "website_get_workbench_state"
+      "toolbox": "website_get_workbench_state",
+      "function": {
+        "description": "Read the active RFP title, requirement list with req_id/page_ref citations, Fit-Gap dispositions, Red-Team risks, pre-bid Q&A, Mermaid code, and HITL approval status.",
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {},
+          "required": []
+        }
+      }
     },
     {
       "name": "website_load_sample_rfp",
-      "toolbox": "website_load_sample_rfp"
+      "toolbox": "website_load_sample_rfp",
+      "function": {
+        "description": "Load or reset the built-in 15-requirement synthetic Trade Finance RFP into the workbench.",
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {},
+          "required": []
+        }
+      }
     },
     {
       "name": "website_request_hitl_approval",
-      "toolbox": "website_request_hitl_approval"
+      "toolbox": "website_request_hitl_approval",
+      "function": {
+        "description": "Grant Human-in-the-Loop approval for the Fit-Gap Matrix so client-side CSV and Markdown exports unlock. Always requires visitor confirmation.",
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string",
+              "description": "Optional architect sign-off note."
+            }
+          },
+          "required": []
+        }
+      }
     },
     {
       "name": "website_add_clarification_question",
-      "toolbox": "website_add_clarification_question"
+      "toolbox": "website_add_clarification_question",
+      "function": {
+        "description": "Append a cited pre-bid clarification question for the bank.",
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "req_id": {
+              "type": "string",
+              "description": "Cited requirement ID."
+            },
+            "page_ref": {
+              "type": "string",
+              "description": "Cited page reference."
+            },
+            "category": {
+              "type": "string",
+              "description": "Topic, e.g. Regulatory, SLA, Integration, Migration."
+            },
+            "question": {
+              "type": "string",
+              "description": "Clear pre-bid question."
+            },
+            "rationale": {
+              "type": "string",
+              "description": "Why the answer changes scope or risk."
+            }
+          },
+          "required": [
+            "req_id",
+            "page_ref",
+            "question"
+          ]
+        }
+      }
     },
     {
       "name": "website_set_fit_gap_row",
-      "toolbox": "website_set_fit_gap_row"
+      "toolbox": "website_set_fit_gap_row",
+      "function": {
+        "description": "Update the disposition, confidence, COTS pattern, or architect notes for an existing requirement row identified by req_id.",
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "req_id": {
+              "type": "string",
+              "description": "Existing requirement ID, e.g. TF-004."
+            },
+            "disposition": {
+              "type": "string",
+              "enum": [
+                "Out-of-Box",
+                "Config",
+                "Custom Build",
+                "Needs SME"
+              ],
+              "description": "COTS Fit-Gap disposition."
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "High",
+                "Medium",
+                "Low"
+              ],
+              "description": "Confidence level."
+            },
+            "pattern": {
+              "type": "string",
+              "description": "Public COTS or architecture pattern."
+            },
+            "notes": {
+              "type": "string",
+              "description": "Grounded architect notes citing req_id and page_ref."
+            }
+          },
+          "required": [
+            "req_id",
+            "disposition"
+          ]
+        }
+      }
     },
     {
       "name": "website_set_architecture_mermaid",
-      "toolbox": "website_set_architecture_mermaid"
+      "toolbox": "website_set_architecture_mermaid",
+      "function": {
+        "description": "Update the Mermaid target architecture diagram and optional SAFe PI summary.",
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mermaidCode": {
+              "type": "string",
+              "description": "Valid Mermaid flowchart or sequenceDiagram code."
+            },
+            "piSummary": {
+              "type": "string",
+              "description": "Optional concise SAFe PI effort summary."
+            }
+          },
+          "required": [
+            "mermaidCode"
+          ]
+        }
+      }
     },
     {
       "name": "website_add_red_team_finding",
-      "toolbox": "website_add_red_team_finding"
+      "toolbox": "website_add_red_team_finding",
+      "function": {
+        "description": "Append a cited compliance or delivery risk finding to the Red-Team Risk Register.",
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "severity": {
+              "type": "string",
+              "enum": [
+                "Critical",
+                "High",
+                "Medium",
+                "Low"
+              ]
+            },
+            "req_id": {
+              "type": "string",
+              "description": "Cited requirement ID."
+            },
+            "page_ref": {
+              "type": "string",
+              "description": "Cited page reference, e.g. p.5."
+            },
+            "title": {
+              "type": "string",
+              "description": "Short risk title."
+            },
+            "impact": {
+              "type": "string",
+              "description": "Impact if unmitigated."
+            },
+            "mitigation": {
+              "type": "string",
+              "description": "Concrete mitigation step."
+            }
+          },
+          "required": [
+            "severity",
+            "req_id",
+            "page_ref",
+            "title",
+            "impact",
+            "mitigation"
+          ]
+        }
+      }
     }
   ]
 }
