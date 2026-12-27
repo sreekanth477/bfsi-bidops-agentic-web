@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "networks": {
+    "bfsi_reg_peer": {}
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "bidops_swarm",
+  "front_man": "bidops_orchestrator",
+  "available": false,
+  "reason": "This is a static browser-native bundle; a public MCP facade requires an application host."
+}

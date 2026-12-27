@@ -1,0 +1,77 @@
+{
+  "brand": "BFSI Regulatory Rules Peer",
+  "networks": [
+    {
+      "name": "bfsi_reg_peer",
+      "front_man": "reg_compliance_advisor",
+      "hocon": "./bfsi_reg_peer.network.json",
+      "description": "Public banking regulatory rules peer for RBI data residency, KYC/AML, UCP 600, EDPMS/XOS, and ISO 20022 CBPR+ cross-checks.",
+      "tags": [
+        "agentified-website",
+        "bfsi",
+        "regulatory",
+        "peer-node"
+      ],
+      "sample_queries": [
+        "What are the RBI payment data localization rules for cross-border trade systems?",
+        "Summarize UCP 600 examination timeframes for documentary Letter of Credit presentations.",
+        "List key ISO 20022 pacs.008 and CBPR+ structured address requirements."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Leaf peer node: answers public compliance queries and calls no downstream peers."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "bfsi_reg_peer",
+    "front_man": "reg_compliance_advisor",
+    "available": false,
+    "reason": "Static peer bundle; no hosted MCP facade."
+  },
+  "theme": {
+    "primary": "#14532d"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "bfsi_reg_peer",
+        "front_man": "reg_compliance_advisor",
+        "aliases": [
+          "bfsi_reg_peer",
+          "reg_compliance_advisor"
+        ],
+        "url": "bfsi_reg_peer"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./bridge/bridge-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "lookup_regulatory_rule"
+    ]
+  }
+}

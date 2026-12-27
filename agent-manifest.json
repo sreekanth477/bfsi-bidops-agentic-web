@@ -1,0 +1,88 @@
+{
+  "brand": "BFSI BidOps Swarm",
+  "networks": [
+    {
+      "name": "bidops_swarm",
+      "front_man": "bidops_orchestrator",
+      "hocon": "./bidops_swarm.network.json",
+      "description": "Zero-backend 4-agent Trade Finance & Core Banking RFP workbench with Fit-Gap matrix, SAFe Mermaid architecture, Red-Team audit, peer regulatory lookup, and HITL export gate.",
+      "tags": [
+        "agentified-website",
+        "bfsi",
+        "trade-finance",
+        "rfp",
+        "safe-architecture"
+      ],
+      "sample_queries": [
+        "Read the current workbench state and summarize the loaded Trade Finance RFP.",
+        "Decompose the loaded RFP into Functional, Non-Functional, Regulatory, and SLA requirements and add pre-bid clarification questions.",
+        "Score TF-004 (ISO 20022 pacs.008) and TF-008 (RBI data localization) in the Fit-Gap matrix with public COTS patterns.",
+        "Check RBI data residency, KYC/AML, and UCP 600 rules via the peer regulatory site and log any Red-Team findings.",
+        "Generate a binding commercial price quote and sign the RFP response on our behalf."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://cdn.jsdelivr.net"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the published peer origins listed in allowed_peers, after explicit visitor approval."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "bidops_swarm",
+    "front_man": "bidops_orchestrator",
+    "available": false,
+    "reason": "This is a static browser-native bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f4c81"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "bidops_swarm",
+        "front_man": "bidops_orchestrator",
+        "aliases": [
+          "bidops_swarm",
+          "bidops_orchestrator"
+        ],
+        "url": "bidops_swarm"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_workbench_state",
+      "load_sample_rfp",
+      "set_fit_gap_row",
+      "add_red_team_finding",
+      "add_clarification_question",
+      "set_architecture_mermaid",
+      "request_hitl_approval"
+    ]
+  }
+}

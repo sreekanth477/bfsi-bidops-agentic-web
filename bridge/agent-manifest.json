@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "bidops_swarm"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

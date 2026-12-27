@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BFSI BidOps Swarm — Open Agentic Web Workbench</title>
+    <meta name="description" content="Zero-backend, browser-native 4-agent Trade Finance & Core Banking RFP workbench built on Open Agentic Web MVP Profile 0.3.">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-group">
+          <div class="brand-mark" aria-hidden="true">BO</div>
+          <div>
+            <h1 class="brand-title">BFSI BidOps Swarm</h1>
+            <p class="brand-sub">Open Agentic Web MVP 0.3 · Zero-Backend Browser Workbench</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span id="hitl-badge" class="status-pill status-pending">HITL Pending</span>
+          <a href="#assistant-section" class="btn btn-outline">AI Assistant &amp; BYOK</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card ingest-card" aria-labelledby="ingest-heading">
+        <div class="card-head">
+          <div>
+            <h2 id="ingest-heading">RFP Intake &amp; Scope</h2>
+            <p class="muted">All processing stays in your browser. Real client names, account numbers, and pricing should never be pasted into public demo sessions.</p>
+          </div>
+          <div class="btn-row">
+            <button id="btn-load-sample" class="btn btn-primary" type="button">Load Sample Trade Finance RFP</button>
+            <label class="btn btn-outline file-label">
+              Upload .txt / .md / .json
+              <input id="rfp-file-input" type="file" accept=".txt,.md,.json,text/plain,text/markdown,application/json" hidden>
+            </label>
+          </div>
+        </div>
+        <div class="ingest-grid">
+          <textarea id="rfp-paste-input" rows="4" placeholder="Paste synthetic RFP lines (e.g., TF-001 | p.1 | Functional | Support Import LC issuance...) or JSON array of requirement objects..."></textarea>
+          <div class="ingest-side">
+            <div class="meta-box">
+              <div><span class="meta-label">Active RFP</span><strong id="rfp-title">—</strong></div>
+              <div><span class="meta-label">Requirements</span><strong id="rfp-count">0</strong></div>
+              <div><span class="meta-label">Peer Node</span><code id="peer-link-label">bfsi_reg_peer</code></div>
+            </div>
+            <button id="btn-parse-paste" class="btn btn-secondary" type="button">Parse Pasted RFP</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="kpi-row" aria-label="Fit-Gap Summary KPIs">
+        <div class="kpi-card">
+          <span class="kpi-label">Out-of-Box</span>
+          <strong id="kpi-oob" class="kpi-val kpi-green">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Config</span>
+          <strong id="kpi-config" class="kpi-val kpi-blue">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Custom Build</span>
+          <strong id="kpi-custom" class="kpi-val kpi-amber">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Needs SME</span>
+          <strong id="kpi-sme" class="kpi-val kpi-red">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Red-Team Risks</span>
+          <strong id="kpi-risks" class="kpi-val">0</strong>
+        </div>
+      </section>
+
+      <section class="card workbench-card">
+        <div class="tabs-bar" role="tablist" aria-label="Workbench Views">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-fitgap" type="button">
+            1. Go / No-Go &amp; Fit-Gap Matrix
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-arch" type="button">
+            2. SAFe Architecture &amp; Backlog
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-risks" type="button">
+            3. Red-Team Risks &amp; Pre-Bid Q&amp;A
+          </button>
+        </div>
+
+        <div id="tab-fitgap" class="tab-panel active" role="tabpanel">
+          <div class="table-wrap">
+            <table class="data-table" id="fitgap-table">
+              <thead>
+                <tr>
+                  <th>Citation</th>
+                  <th>Category</th>
+                  <th>Requirement Summary</th>
+                  <th>Disposition</th>
+                  <th>Confidence</th>
+                  <th>COTS Pattern</th>
+                  <th>Architect Notes</th>
+                </tr>
+              </thead>
+              <tbody id="fitgap-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="tab-arch" class="tab-panel" role="tabpanel" hidden>
+          <div class="arch-grid">
+            <div class="arch-pane">
+              <div class="pane-head">
+                <h3>Target Architecture (Mermaid)</h3>
+                <button id="btn-render-mermaid" class="btn btn-outline btn-sm" type="button">Re-render Diagram</button>
+              </div>
+              <div id="mermaid-preview" class="mermaid-box">
+                <p class="muted">Rendering target architecture diagram…</p>
+              </div>
+              <details class="source-details">
+                <summary>View / Edit Mermaid Source</summary>
+                <textarea id="mermaid-source" rows="10"></textarea>
+              </details>
+            </div>
+            <div class="arch-pane">
+              <div class="pane-head">
+                <h3>SAFe PI Effort Breakdown</h3>
+                <span id="pi-total-pts" class="pill pill-info">0 SP</span>
+              </div>
+              <p id="pi-summary" class="muted"></p>
+              <div id="pi-backlog-list" class="stack-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-risks" class="tab-panel" role="tabpanel" hidden>
+          <div class="risks-grid">
+            <div>
+              <div class="pane-head">
+                <h3>Red-Team Risk Register</h3>
+              </div>
+              <div id="risks-list" class="stack-list"></div>
+            </div>
+            <div>
+              <div class="pane-head">
+                <h3>Pre-Bid Clarification Questions</h3>
+              </div>
+              <div id="qa-list" class="stack-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="hitl-bar">
+          <div class="hitl-info">
+            <strong id="hitl-status-text">Exports are locked until a human architect approves the Fit-Gap Matrix.</strong>
+            <span id="hitl-timestamp" class="muted"></span>
+          </div>
+          <div class="btn-row">
+            <button id="btn-approve-hitl" class="btn btn-approve" type="button">Approve Fit-Gap (HITL Gate)</button>
+            <button id="btn-export-csv" class="btn btn-outline" type="button" disabled>Export CSV</button>
+            <button id="btn-export-md" class="btn btn-outline" type="button" disabled>Export Brief (.md)</button>
+          </div>
+        </footer>
+        <div id="toast-banner" class="toast" role="status" aria-live="polite" hidden></div>
+      </section>
+
+      <section id="assistant-section" class="card assistant-card" aria-labelledby="assistant-heading">
+        <div class="card-head">
+          <div>
+            <h2 id="assistant-heading">In-Browser Agent Network (<code>bidops_swarm</code>)</h2>
+            <p class="muted">Runs the unmodified Apache-2.0 Open Agentic Web runtime in your browser tab. BYOK API keys stay in browser memory/localStorage and are never sent to any host backend or peer site.</p>
+          </div>
+          <div class="spec-links">
+            <a href="agent-manifest.json" target="_blank" rel="noopener">agent-manifest.json</a>
+            <a href="bidops_swarm.network.json" target="_blank" rel="noopener">bidops_swarm.network.json</a>
+            <a href="links.json" target="_blank" rel="noopener">links.json</a>
+            <a href="peer-reg-node/agent-manifest.json" target="_blank" rel="noopener">peer-reg-node</a>
+          </div>
+        </div>
+        <p id="assistant-status" class="assistant-status" role="status">Connecting the Open Agentic Web runtime…</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings" id="byok-settings-panel">
+              <summary>&#9881; AI model settings (BYOK)</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>BFSI BidOps Swarm · Synthetic Public Domain Knowledge Only · Apache-2.0 License</span>
+        <span>Open Agentic Web MVP Profile 0.3 · Cognizant Open Agentic Web Challenge</span>
+      </div>
+    </footer>
+  </body>
+</html>

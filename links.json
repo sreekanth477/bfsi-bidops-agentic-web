@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "bidops_swarm": {
+      "bfsi_reg_peer": "https://cdn.jsdelivr.net/gh/sreekanth477/bfsi-bidops-agentic-web@main/peer-reg-node/bfsi_reg_peer"
+    }
+  }
+}

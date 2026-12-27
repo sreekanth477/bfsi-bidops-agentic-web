@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "bfsi_reg_peer",
+      "front_man": "reg_compliance_advisor",
+      "aliases": [
+        "bfsi_reg_peer",
+        "reg_compliance_advisor"
+      ],
+      "url": "bfsi_reg_peer"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

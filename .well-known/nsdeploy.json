@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "bidops_swarm",
+      "front_man": "bidops_orchestrator",
+      "aliases": [
+        "bidops_swarm",
+        "bidops_orchestrator"
+      ],
+      "url": "bidops_swarm"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
